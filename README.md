@@ -1,4 +1,4 @@
-﻿# Gyártási IT Support Labor
+# Gyártási IT Support Labor
 
 **Windows 11 · Active Directory · DNS · DHCP · Group Policy · PowerShell · Hyper-V · Docker · Shop Floor Support**
 
@@ -172,6 +172,35 @@ powershell.exe `
 
 ---
 
+## Képernyőképek
+
+Az alábbi képernyőképek a működő laborból és a végrehajtott support-/hibakeresési gyakorlatokból származnak.
+
+### Shop Floor Control
+
+A saját Docker-alapú SFC mock alkalmazás a Shop Floor Windows kliensről elérve:
+
+<p align="center">
+  <img src="screenshots/05-sfc-shop-floor-control.png" alt="Pannon Manufacturing Shop Floor Control" width="850">
+</p>
+
+### Munkaállomás- és hálózati diagnosztika
+
+| Workstation diagnostics | Network / SFC diagnostics |
+|---|---|
+| <img src="screenshots/02-workstation-diagnostics.png" alt="Workstation diagnostics"> | <img src="screenshots/03-network-sfc-diagnostics.png" alt="Network and SFC diagnostics"> |
+
+A saját PowerShell tooling többek között a domain tagságot, jogosultságot, IPv4/DNS konfigurációt, domain controllert és az SFC elérhetőségét ellenőrzi.
+
+### Domain és DHCP hibakeresés
+
+| Domain membership | DHCP / APIPA incident |
+|---|---|
+| <img src="screenshots/01-domain-membership.png" alt="Windows domain membership"> | <img src="screenshots/04-dhcp-apipa-incident.png" alt="DHCP APIPA incident"> |
+
+A DHCP incidens során a kliens `169.254.x.x` APIPA címet kapott, amelyből a hibakeresés a DHCP infrastruktúra felé szűkült.
+
+---
 ## Incidenskezelési gyakorlatok
 
 | ID | Incidens | Fő vizsgált terület |
