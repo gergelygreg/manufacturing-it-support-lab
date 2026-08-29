@@ -1,0 +1,19 @@
+services:
+
+  sfc:
+    build: .
+    container_name: pannon-sfc
+
+    ports:
+      - "8080:8080"
+
+    environment:
+      SFC_FORCE_ERROR: "${SFC_FORCE_ERROR:-false}"
+
+    restart: unless-stopped
+
+    mem_limit: 128m
+
+    labels:
+      com.pannon.service: "shop-floor-control"
+      com.pannon.environment: "lab"

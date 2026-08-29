@@ -1,0 +1,17 @@
+﻿# Default text normalization
+* text=auto
+
+# Windows PowerShell
+*.ps1 text eol=crlf
+
+# Linux / Docker / Python
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+Dockerfile text eol=lf
+
+# Repository documentation and data
+*.md text eol=lf
+*.csv text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf

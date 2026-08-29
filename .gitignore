@@ -1,0 +1,53 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Environment / secrets
+.env
+.env.*
+*.secret
+*.secrets
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*.save
+*~
+
+# PowerShell
+*.clixml
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# IDE / editors
+.vs/
+.vscode/
+.idea/
+
+# Hyper-V / virtual machines
+*.vhd
+*.vhdx
+*.avhd
+*.avhdx
+*.vmcx
+*.vmrs
+*.vmgs
+
+# Installation media
+*.iso
+
+# Generated reports
+reports/
+*.generated.csv
