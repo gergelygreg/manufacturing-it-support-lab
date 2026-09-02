@@ -20,7 +20,7 @@ A labor egy gyártási környezet napi IT támogatását modellezi, ahol az IT S
 - DHCP és DNS hibakeresés
 - LAN connectivity vizsgálata
 - jogosultsági problémák kezelése
-- Microsoft 365 / Teams kliensoldali támogatás
+- Microsoft 365 / Teams / OneDrive kliensoldali támogatás
 - Shop Floor Control alkalmazás támogatása
 - PowerShell-alapú diagnosztika
 - IT asset nyilvántartás
@@ -200,6 +200,18 @@ A saját PowerShell tooling többek között a domain tagságot, jogosultságot,
 
 A DHCP incidens során a kliens `169.254.x.x` APIPA címet kapott, amelyből a hibakeresés a DHCP infrastruktúra felé szűkült.
 
+### Microsoft 365 kliens-support
+
+| Kiinduló állapot | Reprodukált OneDrive hiba |
+|---|---|
+| <img src="screenshots/06-m365-client-baseline.png" alt="Microsoft 365 client baseline"> | <img src="screenshots/07-onedrive-autostart-incident.png" alt="OneDrive autostart incident"> |
+
+**Sikeres helyreállítás**
+
+<img src="screenshots/08-onedrive-incident-resolved.png" alt="OneDrive incident resolved">
+
+A OneDrive incidens során a kliens telepítettsége, a folyamat állapota, az automatikus indítás konfigurációja, a DNS-feloldás és a TCP/443 elérhetőség külön került ellenőrzésre. A vizsgálat a hálózati hibát kizárta, és a problémát felhasználói szintű klienskonfigurációra szűkítette.
+
 ---
 ## Incidenskezelési gyakorlatok
 
@@ -212,6 +224,7 @@ A DHCP incidens során a kliens `169.254.x.x` APIPA címet kapott, amelyből a h
 | [INC-007](docs/incidents/INC-007-network-share-authorization.md) | Hálózati share hozzáférés | AD Groups / Authorization |
 | [INC-008](docs/incidents/INC-008-sfc-http-500-escalation.md) | HTTP 500 | Application / Escalation |
 | [INC-009](docs/incidents/INC-009-teams-client-issue.md) | Teams klienshiba | Microsoft 365 / Appx |
+| [INC-010](docs/incidents/INC-010-onedrive-autostart-client-issue.md) | OneDrive automatikus indítási hiba | Microsoft 365 / OneDrive / Client Configuration |
 
 Az incidenseknél a cél nem csak a helyreállítás volt, hanem a hiba rétegenkénti izolálása:
 
@@ -282,7 +295,7 @@ manufacturing-it-support-lab/
 
 **Windows / Microsoft**
 
-Windows 11, Windows Server, Active Directory, DNS, DHCP, Group Policy, PowerShell, Microsoft Teams, Appx, NTFS/share authorization.
+Windows 11, Windows Server, Active Directory, DNS, DHCP, Group Policy, PowerShell, Microsoft Teams, OneDrive, Appx, NTFS/share authorization.
 
 **Hálózat**
 
