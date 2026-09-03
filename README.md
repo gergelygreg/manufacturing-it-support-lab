@@ -20,7 +20,7 @@ A labor egy gyártási környezet napi IT támogatását modellezi, ahol az IT S
 - DHCP és DNS hibakeresés
 - LAN connectivity vizsgálata
 - jogosultsági problémák kezelése
-- Microsoft 365 / Teams / OneDrive kliensoldali támogatás
+- Microsoft 365 / Teams / OneDrive / Word / Excel kliensoldali támogatás és deployment
 - Shop Floor Control alkalmazás támogatása
 - PowerShell-alapú diagnosztika
 - IT asset nyilvántartás
@@ -212,6 +212,22 @@ A DHCP incidens során a kliens `169.254.x.x` APIPA címet kapott, amelyből a h
 
 A OneDrive incidens során a kliens telepítettsége, a folyamat állapota, az automatikus indítás konfigurációja, a DNS-feloldás és a TCP/443 elérhetőség külön került ellenőrzésre. A vizsgálat a hálózati hibát kizárta, és a problémát felhasználói szintű klienskonfigurációra szűkítette.
 
+### Microsoft 365 Word / Excel deployment
+
+| Telepítés előtti állapot | ODT deployment readiness |
+|---|---|
+| <img src="screenshots/09-m365-office-predeployment.png" alt="M365 Office predeployment"> | <img src="screenshots/10-m365-odt-deployment-ready.png" alt="M365 ODT deployment ready"> |
+
+| Sikeres deployment | Licencállapot |
+|---|---|
+| <img src="screenshots/11-m365-office-deployment-success.png" alt="M365 Office deployment success"> | <img src="screenshots/12-m365-license-not-assigned.png" alt="M365 license diagnostic"> |
+
+**Végső Service Request validáció**
+
+<img src="screenshots/13-m365-service-request-validation.png" alt="M365 service request validation">
+
+Az SR-003 során a Word és Excel telepítése Microsoft Office Deployment Tool használatával, XML-alapú konfigurációból történt. A deployment után külön ellenőrzésre került a Click-to-Run szolgáltatás, az alkalmazások verziója, a Word és Excel indíthatósága, valamint a licencállapot. A technikai telepítés sikeres volt, a licenc-hozzárendelés külön folyamatként maradt függőben.
+
 ---
 ## Incidenskezelési gyakorlatok
 
@@ -250,8 +266,11 @@ Escalation
 |---|---|
 | [SR-001](docs/service-requests/SR-001-shop-floor-workstation-deployment.md) | Új Shop Floor Windows 11 munkaállomás teljes üzembe helyezése |
 | [SR-002](docs/service-requests/SR-002-asset-handover.md) | IT eszköz kiadás és asset nyilvántartás |
+| [SR-003](docs/service-requests/SR-003-m365-office-deployment.md) | Microsoft 365 Word és Excel kontrollált telepítése Office Deployment Tool használatával |
 
 Az SR-001 lefedi a workstation lifecycle jelentős részét: Windows telepítés, hostname, DHCP, DNS, domain join, OU, GPO, RBAC, SFC teszt és asset regisztráció.
+
+Az SR-003 egy vállalati szoftvertelepítési folyamatot modellez: software inventory, Office Deployment Tool ellenőrzés és telepítés, digitális aláírás validálás, XML-alapú deployment konfiguráció, Word/Excel telepítés, smoke test és külön licencállapot-ellenőrzés.
 
 ---
 
@@ -274,6 +293,9 @@ manufacturing-it-support-lab/
 ├── assets/
 │   ├── asset-handover.csv
 │   └── asset-inventory.csv
+├── configs/
+│   └── m365/
+│       └── configuration-word-excel.xml
 ├── docs/
 │   ├── architecture/
 │   ├── incidents/
@@ -295,7 +317,7 @@ manufacturing-it-support-lab/
 
 **Windows / Microsoft**
 
-Windows 11, Windows Server, Active Directory, DNS, DHCP, Group Policy, PowerShell, Microsoft Teams, OneDrive, Appx, NTFS/share authorization.
+Windows 11, Windows Server, Active Directory, DNS, DHCP, Group Policy, PowerShell, Microsoft Teams, OneDrive, Word, Excel, Office Deployment Tool, Click-to-Run, Appx, NTFS/share authorization.
 
 **Hálózat**
 
